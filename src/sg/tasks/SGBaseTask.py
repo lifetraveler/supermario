@@ -7,7 +7,11 @@ from src.sg.element.overall.activity.popup import ActivityPopup
 from src.sg.helper.recovery import RecoveryAbort,RecoveryHelper  # 按实际模块路径调整
 from src.tasks.MyBaseTask import MyBaseTask
 from src.sg.scene.scene_type import SceneType
-from src.sg.scene.elements import (GLOBAL_BUTTON_TASKLIST_CLOSE,GLOBAL_MARCH_TITLE_ARROW_DOWN,ISLAND_BACK,RECONNECT_SCENCE)
+from src.sg.scene.elements import (GLOBAL_BUTTON_TASKLIST_CLOSE,GLOBAL_MARCH_TITLE_ARROW_DOWN,ISLAND_BACK,RECONNECT_SCENCE,GLOBAL_BUTTON_TASKLIST
+                                   ,GLOBAL_BUTTON_TASKLIST_TAG_日常
+                                   ,GLOBAL_BUTTON_TASKLIST_TAG_野外
+                                   ,GLOBAL_BUTTON_TASKLIST_TAG_城镇
+                                   )
 class TaskRestartRequested(Exception):
     """
     任务需要从头重新执行。
@@ -703,7 +707,7 @@ class SGBaseTask(MyBaseTask):
             elif scene.type in (SceneType.CITY, SceneType.WORLD_MAP):
                 self.log_info("已在主界面")
                 # 如果发现有展开的tasklist元素，则点击收缩
-                self._wait_and_click(GLOBAL_BUTTON_TASKLIST_CLOSE,with_recovery=False,timeout=2.0)
+                self._wait_and_click_all_screen(GLOBAL_BUTTON_TASKLIST_CLOSE,with_recovery=False,timeout=1.0)
                 if scene.type == SceneType.WORLD_MAP:
                     self._wait_and_click(GLOBAL_MARCH_TITLE_ARROW_DOWN,with_recovery=False,timeout=1.0)
                 return True,scene
@@ -714,3 +718,33 @@ class SGBaseTask(MyBaseTask):
 
         self.log_error("无法返回主界面")
         return False ,None   
+    
+    
+    def _open_task_list(self,type="日常") -> bool:
+        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
+        if not self._wait_and_click_all_screen(
+            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
+        ):
+            self.log_info("未找到任务列表按钮")
+            return False
+        self._sleep(1.0)
+        if type=="日常" and not self._wait_and_click_all_screen(
+            GLOBAL_BUTTON_TASKLIST_TAG_日常, timeout=2.0,
+        ):
+            self.log_info("未找到日常任务列表按钮")
+            return False
+        self._sleep(1.0)
+        if type=="野外" and  not self._wait_and_click_all_screen(
+            GLOBAL_BUTTON_TASKLIST_TAG_野外, timeout=2.0,
+        ):
+            self.log_info("未找到野外任务列表按钮")
+            return False
+        self._sleep(1.0)
+        if type=="城镇" and  not self._wait_and_click_all_screen(
+            GLOBAL_BUTTON_TASKLIST_TAG_城镇, timeout=2.0,
+        ):
+            self.log_info("未找到城镇任务列表按钮")
+            return False
+        self._sleep(1.0)
+        
+        return True

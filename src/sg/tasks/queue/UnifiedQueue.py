@@ -16,6 +16,7 @@ UnifiedQueue —— 统一队列入口（JSON 配置驱动）。
 老 GUI 配置（UnifiedQueue.json 的 "{key}: {Field}" 扁平键）已废弃；
 TaskQueue / 队列调度逻辑不变，只是工厂参数的来源换成了 JSON。
 """
+import logging
 import time
 from pathlib import Path
 
@@ -23,6 +24,10 @@ from qfluentwidgets import FluentIcon
 
 from src.scheduler.task_status import TaskStatus
 from src.sg.helper.execution_time_stats import ExecutionTimeStats
+from src.sg.helper.task_failure_log import (
+    TaskFailureLog, TaskLogCaptureHandler, fmt_ts,
+)
+from src.sg.helper.task_history_store import TaskHistoryStore
 from src.sg.tasks.config_loader import (
     TaskConfigError, load, load_document, parse_user_configs,
 )
@@ -80,6 +85,19 @@ class UnifiedQueue(QueueTaskBase):
         self._rotation_mode = "task_flow"
         self._rotation_started_at = 0.0
         self._rotation_deadline = None
+        # ------------------------------------------------------------------
+        # 任务历史状态（5.8）：记录无条件执行；"判断"由 _build_factories
+        # 按任务级/顶层 history_check 开关门控。存储失败只记日志不阻断。
+        # ------------------------------------------------------------------
+        self._history_store = TaskHistoryStore()
+        self._history_dirty = False
+        # ------------------------------------------------------------------
+        # 失败任务完整日志（5.8.1）：handler 挂 ok logger 采集
+        # TaskExecutor 线程日志；失败终态 dump 到 task_failure_log.jsonl。
+        # ------------------------------------------------------------------
+        self._log_capture = TaskLogCaptureHandler()
+        logging.getLogger("ok").addHandler(self._log_capture)
+        self._failure_log = TaskFailureLog()
 
     def run(self):
         """每次激活从第一条 enabled 链开始轮转（游标重置）。"""
@@ -158,6 +176,7 @@ class UnifiedQueue(QueueTaskBase):
     def _on_queue_stopped(self):
         """队列停止后把耗时样本落盘（所有停止路径统一收尾）。"""
         self._persist_execution_times()
+        self._flush_task_history()
 
     # =========================================================================
     # 队列收尾：按配置切到指定分身用户
@@ -213,6 +232,135 @@ class UnifiedQueue(QueueTaskBase):
         """
         if self._rotation_mode == "task_flow":
             self.queue.before_interaction = self._switch_app_for_task
+        # 5.8 任务历史记录：真实终态（DONE/FAILED）无条件记账，
+        # 与 history_check 开关无关（开关只门控"判断"）。
+        self.queue.history_callback = self._on_task_history
+        # 5.9 执行时历史懒判定：任务被 pick 后、切分身前按"当时"的
+        # 当天历史再判一次——跨天日切清零后自动放行；同天已跑满则
+        # 延到次日 00:00 重试（不空转）。
+        self._setup_history_lazy_gate()
+        # 5.9 跨天恢复：预收敛标 exhausted 的工厂，日期翻转后重判——
+        # 次数型重置为满 count，one_shot/24h 间隔今天还没成功就复活。
+        self.queue.rollover_callback = self._on_day_rollover
+        # 5.8.1 失败日志采集窗口：交互前开窗（复用 before_interaction
+        # 时机，链式调用原钩子），终态回调里收窗。
+        self._setup_log_capture()
+
+    def _setup_history_lazy_gate(self):
+        """
+        5.9 执行时历史懒判定装配：包装 queue.before_interaction
+        （在日志开窗与切分身之前跑——判定不通过根本不用切应用）。
+
+        链式顺序（后装的先跑）：lazy_gate → log_capture.begin →
+        switch_app_for_task。
+        """
+        orig_hook = self.queue.before_interaction
+
+        def chained(task):
+            if not self._history_gate_for_task(task):
+                return False
+            if orig_hook is not None:
+                return orig_hook(task)
+            return True
+
+        self.queue.before_interaction = chained
+
+    def _history_gate_for_task(self, task):
+        """
+        执行时点的历史判定。返回 False = 当天不需要执行，任务已按
+        距次日 00:00 的秒数延后（queue._hook_retry_delay），跨天后
+        succeeded_today 日切清零自动放行。
+
+        通过 (factory, entry) 反查：任务实例带 factory_key/type_id，
+        按工厂的链标记重建判定上下文。
+        """
+        queue = self.queue
+        factory = queue._find_factory(task)
+        if factory is None:
+            return True
+        entry = getattr(factory, "_history_entry", None)
+        if entry is None:
+            return True  # 未走历史判断的工厂（豁免或未配置）
+        gate = self._history_gate(factory._history_cfg, entry, factory)
+        if gate is None:
+            return True
+        reason, remaining = gate
+        if remaining > 0:
+            # 次数型还有剩余：放行（count 已在建队列时收敛）
+            return True
+        self.log_info(
+            f"[History] {task.name} {reason}，延后到次日 00:00 重试"
+        )
+        queue._hook_retry_delay = self._next_midnight_delay()
+        return False
+
+    def _setup_log_capture(self):
+        """
+        5.8.1 失败日志采集窗口装配：包装 queue.before_interaction，
+        在原钩子（切分身）前开窗采集 TaskExecutor 线程日志。
+        """
+        orig_hook = self.queue.before_interaction
+
+        def chained(task):
+            self._log_capture.begin()
+            if orig_hook is not None:
+                return orig_hook(task)
+            return True
+
+        self.queue.before_interaction = chained
+
+    def _on_task_history(self, task, success, error=None):
+        """
+        TaskQueue.history_callback 实现：把一次终态事件记入
+        task_history.json 并立即落盘。
+
+        key = machine/package/user{uid}/{type_id}（与工厂链标记一致）；
+        type_id 缺失（未走 JSON 工厂的老任务）不记录。params 取
+        task.extra_config 的非空快照。存储异常吞掉记日志：记账失败
+        绝不拖垮调度。
+
+        5.8.1：失败终态额外把交互期间完整日志 dump 到
+        task_failure_log.jsonl（结构同 task_history 条目 + full_log，
+        时间字段为可读格式）。
+        """
+        tid = getattr(task, "type_id", None)
+        if not tid:
+            return
+        try:
+            # 收窗：无论成败都结束采集，避免漏关导致缓冲持续增长
+            self._log_capture.end()
+            full_log = self._log_capture.dump() if not success else ""
+            extra = getattr(task, "extra_config", None)
+            params = dict(vars(extra)) if extra is not None else {}
+            key = TaskHistoryStore.make_key(
+                getattr(task, "machine", None),
+                getattr(task, "package", None),
+                getattr(task, "user_id", 0),
+                tid,
+            )
+            rec = self._history_store.record(
+                key, params=params, success=bool(success), error=error
+            )
+            self._history_dirty = True
+            if not success:
+                # 失败日志条目：结构同 task_history 条目（时间转可读）
+                entry = dict(rec)
+                entry["key"] = key
+                entry["last_success_time"] = fmt_ts(rec.get("last_success_time"))
+                entry["last_failure_time"] = fmt_ts(rec.get("last_failure_time"))
+                self._failure_log.append(entry, full_log)
+        except Exception as e:
+            self.log_info(f"[TaskHistory] 记录失败（忽略）: {e}")
+
+    def _flush_task_history(self):
+        """历史表兜底落盘（record 已即时写，这里覆盖异常残留场景）。"""
+        if not self._history_dirty:
+            return
+        try:
+            self._history_store.save()
+            self._history_dirty = False
+        except Exception as e:
+            self.log_info(f"[TaskHistory] 落盘失败（忽略）: {e}")
 
     def _switch_app_for_task(self, task):
         """
@@ -461,6 +609,16 @@ class UnifiedQueue(QueueTaskBase):
         user 的启用任务都转成工厂——所有任务进同一个 TaskQueue
         贯穿执行，执行前由 before_interaction 按 user_id 切分身。
         完全轮转：只用当前生效链（老行为）。
+
+        5.8 历史判断：总开关（顶层 history_check）关闭 → 全部不判断；
+        开启时按任务级 history_check（默认 True）逐个判断：
+          - one_shot / 24h 间隔（next_trigger_delay ≥ 86400）：
+            今天已成功 ≥ 1 次 → exhausted 跳过
+          - 次数型（count > 0，非 one_shot/cron）：
+            剩余 = count − 今天成功次数；≤0 exhausted，>0 收敛 count
+          - count=0（无限）/ cron：豁免，不判断
+          - exhausted 工厂仍要 add_factory：all_done() 对"无任务无工厂"
+            的队列返回 False（视为未运行），工厂必须在列但不能建任务
         """
         # (cfg, entry) 对：task_flow 用全部链，完全轮转用当前链
         if self._rotation_mode == "task_flow":
@@ -479,7 +637,7 @@ class UnifiedQueue(QueueTaskBase):
                 continue
 
             cron = entry["cron"] or None
-            self._factories.append(TaskFactory(
+            factory = TaskFactory(
                 task_class=entry["task_class"],
                 count=int(entry["count"]),
                 max_active=int(entry["max_active"]),
@@ -495,7 +653,132 @@ class UnifiedQueue(QueueTaskBase):
                 package=cfg.get("package"),
                 user_id=cfg.get("user_id", 0),
                 max_failures=int(entry.get("max_failures", 0) or 0),
-            ))
+            )
+            # 5.9 执行时懒判定的上下文引用：判定不通过时按工厂的
+            # 链标记 + 条目重建 gate。豁免任务（cron/总开关关/任务
+            # 开关关/count=0）不挂，_history_gate_for_task 直接放行。
+            if (cfg.get("history_check", True)
+                    and entry.get("history_check", True)
+                    and not cron and int(entry["count"]) > 0):
+                factory._history_cfg = cfg
+                factory._history_entry = entry
+            self._apply_history_check(cfg, entry, factory)
+            self._factories.append(factory)
+
+    def _history_gate(self, cfg, entry, factory):
+        """
+        5.9 历史判断核心（建队列预收敛与执行时懒判定共用）。
+
+        返回 None = 判定通过（可执行）；返回 (reason, remaining) 元组
+        = 当天不需要再执行：reason 为日志原因，remaining 为
+        count − 今天成功次数（次数型 > 0 时仍需跑 remaining 次）。
+
+        口径（用户确认）：
+          - 总开关（user 级 queue.history_check）关闭 → 通过。
+          - 任务级 history_check=False → 通过（想重跑就关它的开关）。
+          - cron 豁免（表达式本身就是触发权威）。
+          - count = 0（无限）→ 通过，不判断。
+          - one_shot / 24h 间隔（next_trigger_delay ≥ 86400）：
+            今天成功 ≥ 1 → 跳过。
+          - 次数型：count − 今天成功 ≤ 0 → 跳过。
+        """
+        if not cfg.get("history_check", True):
+            return None
+        if not entry.get("history_check", True):
+            return None
+        if factory.cron:
+            return None
+        if factory.count <= 0:
+            return None
+
+        key = TaskHistoryStore.make_key(
+            cfg.get("machine"), cfg.get("package"),
+            cfg.get("user_id", 0), entry["id"],
+        )
+        rec = self._history_store.get(key)
+        succeeded = int(rec.get("succeeded_today", 0) or 0) if rec else 0
+        if succeeded <= 0:
+            return None
+
+        if factory.one_shot or factory.next_trigger_delay >= 86400:
+            return (f"今天已成功 {succeeded} 次（一次性/24h 间隔任务）",
+                    0)
+        remaining = factory.count - succeeded
+        if remaining <= 0:
+            return (f"今天已成功 {succeeded} 次 ≥ count {factory.count}",
+                    0)
+        return ("partial", remaining)
+
+    def _next_midnight_delay(self):
+        """距下一个本地午夜 00:00 的秒数（跨天重判的唤醒点）。"""
+        import datetime as _dt
+        now = _dt.datetime.now()
+        nxt = (now + _dt.timedelta(days=1)).replace(
+            hour=0, minute=0, second=0, microsecond=0)
+        return max(1.0, (nxt - now).total_seconds())
+
+    def _on_day_rollover(self, factory):
+        """
+        TaskQueue.rollover_callback 实现（tick 检测到本地日期翻转时
+        对每个 exhausted 工厂调用）。
+
+        返回 True = 该工厂解除 exhausted，恢复调度：
+          - 重置 exhausted 与失败计数（历史判断的 exhausted 是
+            "当天跑完"语义，不是失败上限 exhausted）
+          - count 恢复为原配置满值（预收敛时可能被收敛过），
+            再按当前历史重新收敛（理论上跨天清零后就是满值）
+          - 重新标 initial_filled=False，让 _replenish 重新建任务；
+            复活前把 factory.submitted 清零——can_submit_more 按
+            submitted < count 判断，不清零永远建不出任务
+
+        返回 False = 保持 exhausted（如 one_shot 今天已成功过）。
+        """
+        entry = getattr(factory, "_history_entry", None)
+        if entry is None:
+            return False  # 非 history-exhausted（如失败上限），不动
+        cfg = getattr(factory, "_history_cfg", None)
+        if cfg is None:
+            return False
+        # 1) 恢复原值
+        factory.exhausted = False
+        factory.failed_count = 0
+        factory.count = int(entry["count"])
+        factory.submitted = 0
+        factory.initial_filled = False
+        # 2) 按当前（新一天）历史重新收敛
+        self._apply_history_check(cfg, entry, factory)
+        if factory.exhausted:
+            # 新的一天仍判跳过（如 one_shot 昨夜 23:59 成功、日切
+            # 边界竞态）：保持 exhausted，明天再说
+            return False
+        return True
+
+    def _apply_history_check(self, cfg, entry, factory):
+        """
+        5.9 建队列时的预收敛（原地改 factory）。
+
+        与执行时懒判定（_history_gate_for_task）配合：
+          - 当天已跑满 → exhausted（不建任务，队列快速收敛）
+          - 次数型剩余 > 0 → count 收敛为剩余值
+          - 预收敛只反映建队列那一刻的状态；跨天后由懒判定重判
+            （任务照常建出来，执行前 _history_gate 按当时历史放行）。
+        """
+        gate = self._history_gate(cfg, entry, factory)
+        if gate is None:
+            return
+        reason, remaining = gate
+        if remaining <= 0:
+            factory.exhausted = True
+            self.log_info(
+                f"[History] {entry['name_prefix']} {reason}，"
+                f"本次启动不执行（跨天后自动恢复）"
+            )
+            return
+        self.log_info(
+            f"[History] {entry['name_prefix']} 本次还需执行 {remaining} 次"
+            f"（原 count={factory.count}）"
+        )
+        factory.count = remaining
 
     # =========================================================================
     # 收尾：执行耗时样本落盘（5.4）

@@ -197,15 +197,7 @@ class GoldenTechResearchTask(SGBaseTask):
     # 步骤 1：展开任务列表 → 滚动检索黄金科技研究入口
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表按钮")
-            return False
-        self._sleep(1.0)
-        return True
+
 
     def _scroll_find_research_entry(self) -> bool:
         """
@@ -457,7 +449,7 @@ class GoldenTechResearchTask(SGBaseTask):
 
     def _enter_and_confirm_idle(self) -> bool:
         """开列表 → 滚动检索入口 → 空闲判断 → 点入口。"""
-        if not self._open_task_list():
+        if not self._open_task_list(type="城镇"):
             return False
 
         if not self._scroll_find_research_entry():

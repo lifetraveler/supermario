@@ -115,15 +115,7 @@ class ClaimWarehouseRewardTask(SGBaseTask):
     # 步骤 2：展开任务列表 → 滚动检索仓库入口
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表按钮")
-            return False
-        self._sleep(1.0)
-        return True
+
 
     def _scroll_find_warehouse_entry(self) -> bool:
         """
@@ -205,7 +197,7 @@ class ClaimWarehouseRewardTask(SGBaseTask):
 
         列表到底且无入口 → 不允许领取，返回 False（不重试）。
         """
-        if not self._open_task_list():
+        if not self._open_task_list("日常"):
             return False
 
         if not self._scroll_find_warehouse_entry():

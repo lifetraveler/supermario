@@ -289,7 +289,17 @@ class TaskQueue:
         self.before_interaction = None
         # 钩子拒绝执行后的重试延迟（秒）：分身启动失败等现场不可用
         # 情况下，延后重试避免空转。仅 before_interaction 非 None 时生效。
+        # 5.9：钩子拒绝时可设 hook_retry_delay 覆盖本默认值（如跨天
+        # 历史跳过延到次日 00:00），消费后重置为默认。
         self.before_interaction_retry_delay = 5.0
+        self._hook_retry_delay = None
+        # --------------------------------------------------------
+        # 跨天恢复回调（5.9）：tick 检测本地日期翻转时，对 exhausted
+        # 工厂逐个询问（回调 True = 解除 exhausted）。None=不启用。
+        # _rollover_day 记 (tm_yday, tm_year)，None=首次 tick 必查。
+        # --------------------------------------------------------
+        self.rollover_callback = None
+        self._rollover_day = None
         self.execution_samples = {}   # {type_id: deque[float]}
 
         # --------------------------------------------------------
@@ -305,8 +315,26 @@ class TaskQueue:
         #   defaultdict（避免 getattr 探测时意外建键）。
         # --------------------------------------------------------
         self.wake_callback = None
+        # --------------------------------------------------------
+        # 任务历史记录回调（5.8）：真实终态点（DONE / FAILED）触发，
+        # 签名 (task, success: bool, error: str|None)。TaskQueue 保持
+        # 纯逻辑零 IO，持久化由 UnifiedQueue 挂回调做（与 wake_callback
+        # 同模式）。回调异常吞掉记 debug，绝不拖垮调度；None=无回调，
+        # 调度行为与老版本完全一致。
+        # --------------------------------------------------------
+        self.history_callback = None
         self.version = 0
         self._in_progress_count = {}
+
+    def _fire_history(self, task, success, error=None):
+        """终态历史回调统一出口：异常吞掉记 debug，不拖垮调度。"""
+        cb = self.history_callback
+        if cb is None:
+            return
+        try:
+            cb(task, success, error)
+        except Exception as e:
+            logger.debug(f"TaskQueue history_callback error: {e}")
 
     _SAMPLE_WINDOW = 20
 
@@ -581,6 +609,39 @@ class TaskQueue:
         # 6. 失败策略：补建 / 停止
         self._check_stalled_factories(now)
 
+        # 7. 跨天恢复（5.9）：历史判断预收敛标 exhausted 的工厂，
+        #    日期翻转后由队列问回调能否复活（重判 + 重排 trigger）。
+        self._check_day_rollover(now)
+
+    def _check_day_rollover(self, now):
+        """
+        跨天恢复（5.9）：对 exhausted 且带 rollover 回调的工厂，
+        本地日期与上次检查不同时调回调。回调 True = 该工厂已解除
+        exhausted（由回调方重置状态并重排触发时间）。
+
+        判定用本地 date 而非 tick 间隔：无任务可跑时 tick 仍按
+        next_wakeup_time 稀疏唤醒，午夜后首个 tick 必然覆盖。
+        """
+        cb = self.rollover_callback
+        if cb is None:
+            return
+        today = time.localtime(now).tm_yday
+        year = time.localtime(now).tm_year
+        if (today, year) == self._rollover_day:
+            return
+        self._rollover_day = (today, year)
+        for factory in self.factories:
+            if not factory.exhausted:
+                continue
+            try:
+                if cb(factory):
+                    logger.info(
+                        f"TaskQueue rollover: {factory.name_prefix} "
+                        f"跨天恢复，重新参与调度"
+                    )
+            except Exception as e:
+                logger.debug(f"TaskQueue rollover error: {e}")
+
     # --------------------------------------------------------
     # 内部逻辑
     # --------------------------------------------------------
@@ -612,6 +673,8 @@ class TaskQueue:
             if ok:
                 self._set_status(task, TaskStatus.DONE)
                 task.finished_at = now
+                # 5.8 历史记录：真实成功终态（check_completed 二次确认）
+                self._fire_history(task, True)
                 # one_shot / cron：终态即触发下一次排程（次数在这里扣减）
                 self._reschedule_for_next_run(task, now)
                 logger.info(f"TaskQueue done: {task.name}")
@@ -752,10 +815,16 @@ class TaskQueue:
                 ok = False
             if not ok:
                 self._set_status(task, TaskStatus.PENDING)
-                task.next_retry_time = time.time() + self.before_interaction_retry_delay
+                # 5.9：钩子可设 hook_retry_delay 指定本次延后时长
+                # （如跨天历史跳过延到次日 00:00），消费后重置。
+                delay = self._hook_retry_delay
+                self._hook_retry_delay = None
+                task.next_retry_time = time.time() + max(
+                    0.0, delay if delay is not None
+                    else self.before_interaction_retry_delay)
                 logger.info(
                     f"TaskQueue before_interaction declined: {task.name} "
-                    f"in {self.before_interaction_retry_delay:.1f}s"
+                    f"in {task.next_retry_time - time.time():.1f}s"
                 )
                 return
 
@@ -781,6 +850,7 @@ class TaskQueue:
             self._set_status(task, TaskStatus.FAILED)
             task.last_error = str(e)
             self.current_interaction = None
+            self._fire_history(task, False, str(e))
             self._on_task_failed(task)
             # one_shot / cron 也可能在这里终态，统一交给重排判定
             self._reschedule_for_next_run(task, time.time())
@@ -822,6 +892,7 @@ class TaskQueue:
 
         # 默认终态失败；one_shot / cron 由 _reschedule_for_next_run 改写去向
         self._set_status(task, TaskStatus.FAILED)
+        self._fire_history(task, False, task.last_error)
         self._on_task_failed(task)
         if not self._reschedule_for_next_run(task, time.time()):
             logger.info(
@@ -870,6 +941,7 @@ class TaskQueue:
 
         if task.restart_count > self.max_restart_count:
             self._set_status(task, TaskStatus.FAILED)
+            self._fire_history(task, False, str(exc))
             self._on_task_failed(task)
             # one_shot / cron 在这里终态同样要决定下一次去向
             self._reschedule_for_next_run(task, time.time())

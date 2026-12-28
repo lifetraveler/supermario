@@ -15,7 +15,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -54,7 +55,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -71,7 +73,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -88,7 +91,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -121,7 +125,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -138,7 +143,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -163,7 +169,8 @@
           "next_trigger_delay": 36000,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -180,7 +187,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -205,7 +213,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -230,7 +239,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -262,7 +272,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -310,7 +321,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -349,7 +361,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -366,7 +379,8 @@
           "next_trigger_delay": 9000,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -383,7 +397,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -400,7 +415,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -417,7 +433,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -434,7 +451,8 @@
           "next_trigger_delay": 28800,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -459,7 +477,8 @@
           "next_trigger_delay": 0,
           "one_shot": true,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -476,7 +495,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": []
       },
@@ -493,7 +513,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -518,7 +539,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -563,7 +585,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -595,7 +618,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -643,7 +667,8 @@
           "next_trigger_delay": 86400,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {
@@ -677,7 +702,8 @@
           "next_trigger_delay": 0,
           "one_shot": false,
           "cron": "",
-          "max_failures": 0
+          "max_failures": 0,
+          "history_check": true
         },
         "params": [
           {

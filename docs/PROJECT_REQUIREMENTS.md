@@ -125,8 +125,8 @@ Beast challenge 在 kill 前根据界面 `beast_time_way` 区域 OCR 单程行�
 海岛采集任务：进入自己的海岛采集水资源（生命之泉产水，最多积累 10 小时 → 每 10 小时触发一次），并在同一界面领取采水奖励。不占军队队列、不可并发（count=1）。跳转别人海岛采集本期不做。
 
 ### 变更点
-- `elements.py` 新增 6 个元素：`ISLAND_GATHER_WATER_BUILD_1/2`（产水建筑）、`ISLAND_BUTTON_GATHER_REWARD`（奖励入口）、`ISLAND_BUTTON_REWARD_GET`（领取按钮）、`GLOBAL_REWARD_GETED_QUIT_TIP`（获得奖励退出提示，resource_id 按用户口述保留 rewward 双写）；复用已有 `ISLAND_AREA_SYMBOL` / `ISLAND_BUTTON_GATHER_WATER` / `GLOBAL_EVENT_TASK_NEED_HANDLE`。
-- 新增 `GatherIslandWaterTask`（继承 `SGBaseTask`）：业务编排 回主界面（ESC 兜底）→ 点 `GLOBAL_EVENT_TASK_NEED_HANDLE` 展开任务列表 → 滚轮下滑（每次 1/4 屏，最多 8 次）+ 全屏检索循环找海岛入口 → ctrl+滚轮缩到最小（`send_key_down/up('ctrl')` + `scroll_relative`）→ 全屏循环点击两个产水建筑采水（至少采到一处即成功）→ 领奖流程（切领取界面 → 点领取 → 等 `global_rewward_geted_quit_tip` 出现点击退出）。全部业务步骤用 `_step` 包裹；领奖失败不阻塞采水结果。
+- `elements.py` 新增 6 个元素：`ISLAND_GATHER_WATER_BUILD_1/2`（产水建筑）、`ISLAND_BUTTON_GATHER_REWARD`（奖励入口）、`ISLAND_BUTTON_REWARD_GET`（领取按钮）、`GLOBAL_REWARD_GETED_QUIT_TIP`（获得奖励退出提示，resource_id 按用户口述保留 rewward 双写）；复用已有 `ISLAND_AREA_SYMBOL` / `ISLAND_BUTTON_GATHER_WATER` / ``。
+- 新增 `GatherIslandWaterTask`（继承 `SGBaseTask`）：业务编排 回主界面（ESC 兜底）→ 点 `` 展开任务列表 → 滚轮下滑（每次 1/4 屏，最多 8 次）+ 全屏检索循环找海岛入口 → ctrl+滚轮缩到最小（`send_key_down/up('ctrl')` + `scroll_relative`）→ 全屏循环点击两个产水建筑采水（至少采到一处即成功）→ 领奖流程（切领取界面 → 点领取 → 等 `global_rewward_geted_quit_tip` 出现点击退出）。全部业务步骤用 `_step` 包裹；领奖失败不阻塞采水结果。
 - 新增注册 `reg_gather_island_water.py`：`key="Gather Island Water"`，`default_count=1`，`requires_march_queue=False`，`next_trigger_delay=36000.0`（10 小时），无 `default_max_active`，无 extra_config。
 
 ### 修复点
@@ -281,7 +281,7 @@ Beast challenge 在 kill 前根据界面 `beast_time_way` 区域 OCR 单程行�
 待办任务.txt 任务区 1–6：
 1. 主界面讨伐：GOBAL_TAG_MARCH 进讨伐界面 → 两层领取按钮（global_tag_march_button_get / _next）→ 退出回主界面。
 2. 统帅领取奖励：city_daily_free_leader_entry 进统帅界面 → 匹配 leaderbox 点击 → 弹窗匹配 page_button_geted（已领取）后退出 → 匹配 page_button_get_reward 领取 → "获得奖励"弹窗后结束 → 回主界面。
-3. 宠物训练：global_event_task_need_handle 展开任务列表 → 上滑找 global_task_list_pet_search_treasure_entry → 宝藏界面全屏循环匹配 pet_symbol_treasure_hunt_1/_2（timeout=2、不重试）→ 点击后点 pet_button_search_treasure 派遣 → 找不到为止 → 回主界面。
+3. 宠物训练： 展开任务列表 → 上滑找 global_task_list_pet_search_treasure_entry → 宝藏界面全屏循环匹配 pet_symbol_treasure_hunt_1/_2（timeout=2、不重试）→ 点击后点 pet_button_search_treasure 派遣 → 找不到为止 → 回主界面。
 4. 恐狼：背包里找不到狼爪时向上滑动，直到匹配到。
 5. 叛军精锐：与恐狼同构，道具换 item_elite_rebels_icon，跳转后点击 world_resource_elite_rebels，接集结流程。
 6. 所有集结流程：并发队列=1 时才在 rally apply 调整军队配置时按 team_element（TEAM_HUNTING 省体力队）选队；并发>1 跳过 select_team。

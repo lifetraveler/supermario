@@ -18,6 +18,7 @@ from src.sg.scene.elements import (
     WORLD_EVENT_OBJECT_HANDLEAREA,
     WORLD_EVENT_BEAST_KILL,
     BEAST_TIME_WAY,
+    TEAM_HUNTING
 )
 
 
@@ -40,11 +41,11 @@ class Beast:
         self.kill_settle_seconds = 1.0
 
         # OCR 不到单程时间时的兜底（秒）
-        self.default_one_way_seconds = 300
+        self.default_one_way_seconds = 60
 
         # 挑战进入选队界面时要选的队伍（SceneElement）。
         # 由任务注入（如 TEAM_HUNTING）；None = 选队步骤跳过。
-        self.team_element = None
+        self.team_element = TEAM_HUNTING
 
     # ========================================================
     # 完整流程
@@ -63,7 +64,7 @@ class Beast:
 
         参数名 smalltili（小体力）沿用调用方命名：省体力队伍挑战开关。
         """
-        self.task._sleep(self.challenge_settle_seconds)
+        self.task.sleep(self.challenge_settle_seconds)
 
         if not self.click_challenge_button():
             return False
@@ -129,7 +130,7 @@ class Beast:
         if not self.task.click(box):
             return False
 
-        self.task._sleep(self.kill_settle_seconds)
+        self.task.sleep(self.kill_settle_seconds)
         return True
 
     # ========================================================
@@ -168,7 +169,7 @@ class Beast:
                 self.default_one_way_seconds * 2
             )
             return None
-
+        self.task.sleep(0.5) # 什么垃圾設計，非得sleep一下，才可以切换下一帧。。。垃圾垃圾垃圾
         try:
             results = self.task.ocr(box=box)
         except Exception as e:

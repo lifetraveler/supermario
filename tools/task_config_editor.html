@@ -212,11 +212,11 @@ textarea.src:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgb
  * ===================================================================== */
 
 const WIDGETS = ['switch','number','text','drop_down','multi_drop_down'];
-const DKEYS = ['count','max_active','requires_march_queue','next_trigger_delay','one_shot','cron','max_failures'];
+const DKEYS = ['count','max_active','requires_march_queue','next_trigger_delay','one_shot','cron','max_failures','history_check'];
 const DLBL = {
   count:'执行次数', max_active:'最大并发', requires_march_queue:'占用出征队列',
   next_trigger_delay:'触发间隔(秒)', one_shot:'单次执行', cron:'Cron 表达式',
-  max_failures:'最大失败次数',
+  max_failures:'最大失败次数', history_check:'判断历史',
 };
 const DHELP = {
   count:'任务总执行次数，0 表示不限',
@@ -226,6 +226,7 @@ const DHELP = {
   one_shot:'启用后只执行一次然后停用',
   cron:'Cron 表达式定时触发，留空表示不使用',
   max_failures:'该类型失败达到此次数后不再补建（0 = 回退队列级）',
+  history_check:'参与历史判断：结合上次执行状态决定本次是否还需执行（记录始终进行）',
 };
 const PALETTE = [
   ['#60a5fa','#2563eb'],['#34d399','#059669'],['#fbbf24','#d97706'],['#f472b6','#db2777'],
@@ -462,6 +463,17 @@ function validateDoc(doc, typeGroups){
   const rm = doc.rotation_mode;
   if (rm !== undefined && rm !== 'task_flow' && rm !== 'user_rotation')
     errs.push(`rotation_mode 必须是 task_flow / user_rotation: "${rm}"`);
+  if (doc.history_check !== undefined && typeof doc.history_check !== 'boolean')
+    errs.push(`history_check 必须是布尔值: "${doc.history_check}"`);
+  (doc.machines || []).forEach((m, mi) => {
+    (m.apps || []).forEach((a, ai) => {
+      (a.users || []).forEach((u, ui) => {
+        const q = u.queue;
+        if (q && q.history_check !== undefined && typeof q.history_check !== 'boolean')
+          errs.push(`machines[${mi}].apps[${ai}].users[${ui}].queue.history_check 必须是布尔值: "${q.history_check}"`);
+      });
+    });
+  });
   let chain = false;
   (doc.machines || []).forEach((m, mi) => {
     if (!m || typeof m !== 'object'){ errs.push(`machines[${mi}]: 必须是对象`); return; }
@@ -661,7 +673,10 @@ function rowNum(obj, def, key, onChange){
   return fieldRow(DLBL[key], DHELP[key], ctl, def ? isDiff(obj[key], def[key]) : false);
 }
 function rowBool(obj, def, key, onChange){
-  const ctl = makeSwitch(() => !!obj[key], v => { obj[key] = !!v; if (onChange) onChange(); });
+  // 瘦身实例条目缺省键 → getter 回退定义段默认值（如 history_check 默认 true）
+  const fb = def && def[key] !== undefined ? def[key] : false;
+  const ctl = makeSwitch(() => obj[key] !== undefined ? !!obj[key] : !!fb,
+    v => { obj[key] = !!v; if (onChange) onChange(); });
   return fieldRow(DLBL[key], DHELP[key], ctl, def ? isDiff(obj[key], def[key]) : false);
 }
 function rowText(obj, def, key, onChange, opts){
@@ -691,6 +706,7 @@ function defaultsGrid(obj, defObj, onChange, unsetFn){
   g.append(rowBool(obj, defObj, 'one_shot', onChange, u('one_shot')));
   g.append(rowText(obj, defObj, 'cron', onChange, { placeholder:'留空 = 不使用' }, u('cron')));
   g.append(rowNum(obj, defObj, 'max_failures', onChange, u('max_failures')));
+  g.append(rowBool(obj, defObj, 'history_check', onChange, u('history_check')));
   return g;
 }
 /* ---------------- task instance rendering ---------------- */
@@ -706,6 +722,7 @@ function statsLine(task, tt){
   if (eff('max_failures')) bits.push(`失败上限 ${eff('max_failures')}`);
   if (eff('cron')) bits.push('cron');
   if (eff('requires_march_queue')) bits.push('占队列');
+  if (eff('history_check') === false) bits.push('不判断历史');
   const ps = tt.params.map(pd => {
     const v = Object.prototype.hasOwnProperty.call(task.params || {}, pd.attr)
       ? task.params[pd.attr] : pd.default;
@@ -930,6 +947,8 @@ function queueCard(u){
     numInput(() => q.tick_interval, v => { q.tick_interval = v == null ? 1 : v; }, { step:'0.1', min:0 }), false));
   g.append(fieldRow('失败后继续', '任务失败后是否继续调度后续任务',
     makeSwitch(() => q.continue_after_failure !== false, v => { q.continue_after_failure = !!v; }), false));
+  g.append(fieldRow('判断历史', '结合上次执行状态决定任务是否还需执行（关闭后全部任务不做历史判断，记录仍始终进行）',
+    makeSwitch(() => q.history_check !== false, v => { q.history_check = !!v; }), false));
   g.append(fieldRow('最大失败次数', '同一任务类型失败达到此次数后不再补建（0 = 不限）',
     numInput(() => q.max_failures, v => { q.max_failures = v == null ? 0 : v; }, { step:'1', min:0 }), false));
   body.append(g);
@@ -1111,7 +1130,7 @@ function renderTypesTab(){
       state.typeGroups[state.curTypePkg].push({
         type, id: nid, name_prefix:type, description:'',
         estimated_seconds:0,
-        defaults:{ count:1, max_active:1, requires_march_queue:false, next_trigger_delay:86400, one_shot:false, cron:'', max_failures:0 },
+        defaults:{ count:1, max_active:1, requires_march_queue:false, next_trigger_delay:86400, one_shot:false, cron:'', max_failures:0, history_check:true },
         params:[],
       });
       state.typesDirty = true; markDirty(); renderContent();
@@ -1236,6 +1255,8 @@ function userBlock(a, m, ai, u, ui, q){
     numInput(() => qu.tick_interval, v => { qu.tick_interval = v == null ? 1 : v; }, { step:'0.1', min:0 }), false));
   g.append(fieldRow('失败后继续', '任务失败后是否继续调度',
     makeSwitch(() => qu.continue_after_failure !== false, v => { qu.continue_after_failure = !!v; }), false));
+  g.append(fieldRow('判断历史', '结合上次执行状态决定任务是否还需执行（关闭后全部任务不做历史判断）',
+    makeSwitch(() => qu.history_check !== false, v => { qu.history_check = !!v; }), false));
   g.append(fieldRow('最大失败次数', '同一任务类型失败达到此次数后不再补建（0 = 不限）',
     numInput(() => qu.max_failures, v => { qu.max_failures = v == null ? 0 : v; }, { step:'1', min:0 }), false));
   box.append(g);

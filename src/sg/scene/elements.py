@@ -343,12 +343,6 @@ CITY_BUTTON_BUFFER = SceneElement(
     desc="城市按钮：增益",
 )
 
-# id: 33
-GLOBAL_EVENT_TASK_NEED_HANDLE = SceneElement(
-    name="global_event_task_need_handle",
-    resource_id="global_event_task_need_handle",
-    desc="全局事件任务：需要处理",
-)
 
 # id: 37
 TEAM_PREPARE_ALLIANCEMINE = SceneElement(
@@ -438,6 +432,21 @@ SOLDIER_TAG_CAVALRY = SceneElement(
 GLOBAL_BUTTON_TASKLIST = SceneElement(
     name="global_button_tasklist",
     resource_id="global_button_tasklist",
+    desc="全局按钮：任务列表",
+)
+GLOBAL_BUTTON_TASKLIST_TAG_日常 = SceneElement(
+    name="GLOBAL_BUTTON_TASKLIST_TAG_日常",
+    resource_id="GLOBAL_BUTTON_TASKLIST_TAG_日常",
+    desc="全局按钮：任务列表",
+)
+GLOBAL_BUTTON_TASKLIST_TAG_野外 = SceneElement(
+    name="GLOBAL_BUTTON_TASKLIST_TAG_野外",
+    resource_id="GLOBAL_BUTTON_TASKLIST_TAG_野外",
+    desc="全局按钮：任务列表",
+)
+GLOBAL_BUTTON_TASKLIST_TAG_城镇 = SceneElement(
+    name="GLOBAL_BUTTON_TASKLIST_TAG_城镇",
+    resource_id="GLOBAL_BUTTON_TASKLIST_TAG_城镇",
     desc="全局按钮：任务列表",
 )
 
@@ -1442,6 +1451,16 @@ CITY_TASK_LIST_WAREHOUSE_BUTTON_GETED_TIPS = SceneElement(
 GLOBAL_TASK_LIST_DOWN_EDGE = SceneElement(
     name="global_task_list_down_edge",
     resource_id="global_task_list_down_edge",
+    desc="仓库奖励：任务列表滑到底部标志",
+)
+PET_DO_START = SceneElement(
+    name="PET_DO_START",
+    resource_id="PET_DO_START",
+    desc="仓库奖励：任务列表滑到底部标志",
+)
+PET_TAKE_ALL = SceneElement(
+    name="PET_TAKE_ALL",
+    resource_id="PET_TAKE_ALL",
     desc="仓库奖励：任务列表滑到底部标志",
 )
 

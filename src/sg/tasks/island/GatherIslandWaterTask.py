@@ -11,7 +11,7 @@
 流程：
   1. 确保前台，清理弹窗
   2. 若不在主界面（城市/世界地图）→ 按 ESC 回到主界面
-  3. 点击 global_event_task_need_handle 展开任务列表
+  3. 点击  展开任务列表
   4. 手指向上滑动（每次 1/4 屏），循环全屏搜索任务列表中的海岛入口并点击
   5. ctrl+滚轮缩放到最小
   6. 循环点击两个产水建筑完成采水
@@ -28,7 +28,6 @@ from src.sg.helper.recovery import RecoveryHelper
 from src.sg.element.overall.activity.popup import ActivityPopup
 
 from src.sg.scene.elements import (
-    GLOBAL_EVENT_TASK_NEED_HANDLE,
     ISLAND_AREA_SYMBOL,
     ISLAND_GATHER_WATER_BUILD_1,
     ISLAND_GATHER_WATER_BUILD_2,
@@ -99,16 +98,6 @@ class GatherIslandWaterTask(SGBaseTask):
     # 步骤 2：展开任务列表 → 滚动查找海岛入口 → 进入海岛
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击任务列表入口，展开 city 任务进度列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_EVENT_TASK_NEED_HANDLE,
-            timeout=2.0,
-        ):
-            self.log_info("未找到任务列表入口")
-            return False
-        self._sleep(1.0)
-        return True
 
     def _scroll_find_island_entry(self) -> bool:
         """
@@ -157,7 +146,7 @@ class GatherIslandWaterTask(SGBaseTask):
         return False
 
     def _enter_island(self) -> bool:
-        return self._open_task_list() and self._scroll_find_island_entry()
+        return self._open_task_list(type="日常") and self._scroll_find_island_entry()
 
     # ========================================================
     # 步骤 3：缩放到最小（ctrl + 滚轮向下）

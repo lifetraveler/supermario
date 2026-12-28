@@ -97,15 +97,6 @@ class GoldenRefineTask(SGBaseTask):
     # 步骤 2：展开任务列表 → 滚动检索黄金炼制入口
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表按钮")
-            return False
-        self._sleep(1.0)
-        return True
 
     def _scroll_find_golden_icon(self) -> bool:
         """
@@ -129,8 +120,9 @@ class GoldenRefineTask(SGBaseTask):
                 self.log_info(
                     f"任务列表检索到黄金炼制图标（滑动 {attempt} 次）"
                 )
+                self.swipe_relative(0.3, 0.6, 0.3, 0.3, duration=0.3,
+                                settle_time=1.0)
                 return True
-
             # 冒险图标出现 → 列表已到底，golden 不存在 → 任务已完成
             adventure_box = self._find(
                 GLOBAL_TASK_LIST_ICON_ADVENTURE,
@@ -143,7 +135,6 @@ class GoldenRefineTask(SGBaseTask):
                     "视为任务已完成"
                 )
                 return False
-
             # 未找到 → 手指向上滑 1/4 屏，露出下方条目
             self.swipe_relative(0.3, 0.6, 0.3, 0.3, duration=0.3,
                                 settle_time=1.0)
@@ -156,6 +147,7 @@ class GoldenRefineTask(SGBaseTask):
         """
         全屏匹配点击黄金炼制入口，并等待炼制界面特征出现确认进入。
         """
+        self.sleep(2) #等待一下，前面滑动没有平稳结束
         if not self._wait_and_click_all_screen(
             GLOBAL_TASK_LIST_ICON_GOLDEN_ENTRY, timeout=2.0,
         ):
@@ -178,7 +170,8 @@ class GoldenRefineTask(SGBaseTask):
 
         列表到底且无 golden → 无事可做，返回 True（跳过领取）。
         """
-        if not self._open_task_list():
+        
+        if 1==1 and not self._open_task_list(type="日常"):
             return False
 
         if not self._scroll_find_golden_icon():

@@ -26,9 +26,11 @@ DEFAULT_ROTATION_MODE = "task_flow"
 DEFAULT_CONFIG_PATH = Path("configs") / "task_config.json"
 DEFAULT_TYPE_PATH = Path("configs") / "task_type.json"
 # 定义段 defaults 的合法键（缺一不可，防止半截定义悄悄溜进调度）
+# history_check（5.8）：任务级「是否参与历史判断」开关，默认 True
 DEFAULT_KEYS = (
     "count", "max_active", "requires_march_queue",
     "next_trigger_delay", "one_shot", "cron", "max_failures",
+    "history_check",
 )
 # 实例条目允许覆盖的定义字段
 OVERRIDABLE_KEYS = DEFAULT_KEYS
@@ -222,6 +224,11 @@ def parse_document(doc, type_groups=None, chain=None):
             raise TaskConfigError(f"{ttype}.defaults 缺字段: {missing}")
         if not isinstance(defaults["cron"], str):
             raise TaskConfigError(f"{ttype}.defaults.cron 必须是字符串")
+        if not isinstance(defaults["history_check"], bool):
+            raise TaskConfigError(
+                f"{ttype}.defaults.history_check 必须是布尔值: "
+                f"{defaults['history_check']!r}"
+            )
 
         params = {}
         for p in t.get("params") or []:
@@ -293,6 +300,8 @@ def parse_document(doc, type_groups=None, chain=None):
         "tick_interval": float(queue_in.get("tick_interval", 1.0)),
         "continue_after_failure": bool(queue_in.get("continue_after_failure", True)),
         "max_failures": int(queue_in.get("max_failures", 0) or 0),
+        # 5.8 历史判断总开关：user 级配置，缺省 True（开启）
+        "history_check": bool(queue_in.get("history_check", True)),
     }
     return {
         "trail": trail,
@@ -303,6 +312,8 @@ def parse_document(doc, type_groups=None, chain=None):
         # 5.7 多用户任务轮转模式：随链结构透传给 UnifiedQueue
         "rotation_mode": doc.get(
             "rotation_mode", DEFAULT_ROTATION_MODE),
+        # 5.8 历史判断总开关：user 级 queue.history_check（总开关关闭则该 user 全部任务不判断）
+        "history_check": queue["history_check"],
     }
 
 

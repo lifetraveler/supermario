@@ -1049,6 +1049,42 @@
       "file_name": "174.png",
       "width": 900,
       "height": 1600
+    },
+    {
+      "id": 225,
+      "file_name": "175.png",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": 226,
+      "file_name": "176.png",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": 227,
+      "file_name": "177.png",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": 228,
+      "file_name": "178.png",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": 229,
+      "file_name": "179.png",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "id": 230,
+      "file_name": "180.png",
+      "width": 900,
+      "height": 1600
     }
   ],
   "annotations": [
@@ -1367,19 +1403,6 @@
     {
       "id": 25,
       "image_id": 10,
-      "category_id": 33,
-      "bbox": [
-        0,
-        652,
-        41,
-        93
-      ],
-      "area": 3813,
-      "iscrowd": 0
-    },
-    {
-      "id": 26,
-      "image_id": 10,
       "category_id": 26,
       "bbox": [
         621,
@@ -1391,7 +1414,7 @@
       "iscrowd": 0
     },
     {
-      "id": 27,
+      "id": 26,
       "image_id": 10,
       "category_id": 27,
       "bbox": [
@@ -1404,7 +1427,7 @@
       "iscrowd": 0
     },
     {
-      "id": 28,
+      "id": 27,
       "image_id": 10,
       "category_id": 28,
       "bbox": [
@@ -1417,7 +1440,7 @@
       "iscrowd": 0
     },
     {
-      "id": 29,
+      "id": 28,
       "image_id": 10,
       "category_id": 29,
       "bbox": [
@@ -1430,7 +1453,7 @@
       "iscrowd": 0
     },
     {
-      "id": 30,
+      "id": 29,
       "image_id": 10,
       "category_id": 32,
       "bbox": [
@@ -1443,7 +1466,7 @@
       "iscrowd": 0
     },
     {
-      "id": 31,
+      "id": 30,
       "image_id": 10,
       "category_id": 22,
       "bbox": [
@@ -1456,7 +1479,7 @@
       "iscrowd": 0
     },
     {
-      "id": 32,
+      "id": 31,
       "image_id": 10,
       "category_id": 18,
       "bbox": [
@@ -1466,6 +1489,19 @@
         96
       ],
       "area": 7680,
+      "iscrowd": 0
+    },
+    {
+      "id": 32,
+      "image_id": 34,
+      "category_id": 40,
+      "bbox": [
+        623,
+        1144,
+        205,
+        58
+      ],
+      "area": 11890,
       "iscrowd": 0
     },
     {
@@ -1500,11 +1536,11 @@
       "category_id": 50,
       "bbox": [
         4,
-        634,
+        654,
         35,
-        114
+        68
       ],
-      "area": 3990,
+      "area": 2380,
       "iscrowd": 0
     },
     {
@@ -1692,40 +1728,40 @@
     {
       "id": 50,
       "image_id": 34,
-      "category_id": 40,
+      "category_id": 51,
       "bbox": [
-        475,
-        1113,
-        358,
-        114
+        208,
+        1136,
+        191,
+        76
       ],
-      "area": 40812,
+      "area": 14516,
       "iscrowd": 0
     },
     {
       "id": 51,
       "image_id": 34,
-      "category_id": 51,
+      "category_id": 52,
       "bbox": [
-        65,
-        1121,
-        334,
-        96
+        628,
+        1300,
+        185,
+        84
       ],
-      "area": 32064,
+      "area": 15540,
       "iscrowd": 0
     },
     {
       "id": 52,
       "image_id": 34,
-      "category_id": 52,
+      "category_id": 45,
       "bbox": [
-        475,
-        1280,
-        338,
-        104
+        658,
+        792,
+        144,
+        90
       ],
-      "area": 35152,
+      "area": 12960,
       "iscrowd": 0
     },
     {
@@ -2211,15 +2247,15 @@
     },
     {
       "id": 90,
-      "image_id": 69,
+      "image_id": 230,
       "category_id": 9,
       "bbox": [
-        591,
-        1414,
-        195,
-        47
+        650,
+        1420,
+        122,
+        39
       ],
-      "area": 9165,
+      "area": 4758,
       "iscrowd": 0
     },
     {
@@ -2679,15 +2715,15 @@
     },
     {
       "id": 126,
-      "image_id": 34,
-      "category_id": 45,
+      "image_id": 227,
+      "category_id": 33,
       "bbox": [
-        479,
-        792,
-        323,
-        90
+        660,
+        1318,
+        157,
+        70
       ],
-      "area": 29070,
+      "area": 10990,
       "iscrowd": 0
     },
     {
@@ -4123,7 +4159,7 @@
     {
       "id": 237,
       "image_id": 176,
-      "category_id": 238,
+      "category_id": 336,
       "bbox": [
         406,
         158,
@@ -5406,6 +5442,84 @@
       ],
       "area": 3843,
       "iscrowd": 0
+    },
+    {
+      "id": 336,
+      "image_id": 225,
+      "category_id": 238,
+      "bbox": [
+        402,
+        159,
+        45,
+        33
+      ],
+      "area": 1485,
+      "iscrowd": 0
+    },
+    {
+      "id": 337,
+      "image_id": 226,
+      "category_id": 338,
+      "bbox": [
+        61,
+        317,
+        82,
+        41
+      ],
+      "area": 3362,
+      "iscrowd": 0
+    },
+    {
+      "id": 338,
+      "image_id": 226,
+      "category_id": 339,
+      "bbox": [
+        245,
+        315,
+        78,
+        45
+      ],
+      "area": 3510,
+      "iscrowd": 0
+    },
+    {
+      "id": 339,
+      "image_id": 226,
+      "category_id": 340,
+      "bbox": [
+        432,
+        319,
+        72,
+        43
+      ],
+      "area": 3096,
+      "iscrowd": 0
+    },
+    {
+      "id": 340,
+      "image_id": 228,
+      "category_id": 337,
+      "bbox": [
+        369,
+        1464,
+        175,
+        65
+      ],
+      "area": 11375,
+      "iscrowd": 0
+    },
+    {
+      "id": 341,
+      "image_id": 229,
+      "category_id": 341,
+      "bbox": [
+        367,
+        1464,
+        179,
+        57
+      ],
+      "area": 10203,
+      "iscrowd": 0
     }
   ],
   "categories": [
@@ -5571,7 +5685,7 @@
     },
     {
       "id": 33,
-      "name": "global_event_task_need_handle",
+      "name": "league_help_entry_1",
       "supercategory": ""
     },
     {
@@ -7082,6 +7196,36 @@
     {
       "id": 335,
       "name": "联盟总动员-公共任务-奖励标志",
+      "supercategory": ""
+    },
+    {
+      "id": 336,
+      "name": "踏浪-标签-旧",
+      "supercategory": ""
+    },
+    {
+      "id": 337,
+      "name": "PET_TAKE_ALL",
+      "supercategory": ""
+    },
+    {
+      "id": 338,
+      "name": "GLOBAL_BUTTON_TASKLIST_TAG_城镇",
+      "supercategory": ""
+    },
+    {
+      "id": 339,
+      "name": "GLOBAL_BUTTON_TASKLIST_TAG_野外",
+      "supercategory": ""
+    },
+    {
+      "id": 340,
+      "name": "GLOBAL_BUTTON_TASKLIST_TAG_日常",
+      "supercategory": ""
+    },
+    {
+      "id": 341,
+      "name": "PET_DO_START",
       "supercategory": ""
     }
   ]

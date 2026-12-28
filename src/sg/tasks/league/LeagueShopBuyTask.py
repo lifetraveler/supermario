@@ -170,7 +170,7 @@ class LeagueShopBuyTask(SGBaseTask):
         self._sleep(0.5)
 
         # 联盟商店入口
-        if not self._wait_and_click(LEAGUE_SHOP_ENTRY, timeout=2.0):
+        if not self._wait_and_click_all_screen(LEAGUE_SHOP_ENTRY, timeout=2.0):
             return False
         self._sleep(0.5)
         return True

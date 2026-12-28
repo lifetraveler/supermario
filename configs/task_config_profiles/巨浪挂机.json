@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "package": "com.got.china",
+  "tasks": [
+    {
+      "id": "wave_ride",
+      "params": {
+        "dispatch_wait_hours": 0
+      }
+    },
+    {
+      "id": "gather_resource",
+      "params": {
+        "team_group_name": "0"
+      }
+    },
+    {
+      "id": "league_tech_donate",
+      "params": {}
+    }
+  ]
+}

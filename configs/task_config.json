@@ -21,24 +21,122 @@
               },
               "tasks": [
                 {
-                  "id": "league_mobilization",
+                  "id": "league_reward_box",
                   "enabled": true,
-                  "params": {
-                    "buy_times": 0,
-                    "public_scroll_step": 0,
-                    "exclusive_goals": [
-                      "训练12万"
-                    ],
-                    "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
-                    "public_refresh_goals": [],
-                    "public_goals": []
-                  },
-                  "count": 100
+                  "params": {}
                 },
                 {
-                  "id": "train_soldier",
-                  "enabled": false,
+                  "id": "leader_reward",
+                  "enabled": true,
                   "params": {}
+                },
+                {
+                  "id": "punish_claim",
+                  "enabled": true,
+                  "params": {},
+                  "count": 0,
+                  "next_trigger_delay": 7200
+                },
+                {
+                  "id": "claim_warehouse_reward",
+                  "enabled": true,
+                  "params": {},
+                  "next_trigger_delay": 600
+                },
+                {
+                  "id": "arena_challenge",
+                  "enabled": true,
+                  "params": {
+                    "challenge_limit": 5
+                  },
+                  "one_shot": true
+                },
+                {
+                  "id": "claim_buy_center_reward",
+                  "enabled": true,
+                  "params": {},
+                  "one_shot": true
+                },
+                {
+                  "id": "hero_enlist",
+                  "enabled": true,
+                  "params": {
+                    "enlist_mode": "0",
+                    "batch_normal_times": 0,
+                    "batch_legend_times": 0
+                  }
+                },
+                {
+                  "id": "league_shop_buy",
+                  "enabled": true,
+                  "params": {
+                    "min_discount": [
+                      "3折"
+                    ]
+                  },
+                  "count": 0,
+                  "one_shot": true
+                },
+                {
+                  "id": "claim_mail_reward",
+                  "enabled": true,
+                  "params": {},
+                  "one_shot": true
+                },
+                {
+                  "id": "league_tech_donate",
+                  "enabled": true,
+                  "params": {}
+                },
+                {
+                  "id": "watch_tower_event",
+                  "enabled": true,
+                  "params": {
+                    "beast_queue_limit": 0
+                  }
+                },
+                {
+                  "id": "gather_island_water",
+                  "enabled": true,
+                  "params": {}
+                },
+                {
+                  "id": "bank_save",
+                  "enabled": true,
+                  "params": {
+                    "bankdays": "7"
+                  },
+                  "one_shot": true
+                },
+                {
+                  "id": "golden_refine",
+                  "enabled": true,
+                  "params": {},
+                  "one_shot": false,
+                  "count": 0,
+                  "history_check": true
+                },
+                {
+                  "id": "pet_treasure_hunt",
+                  "enabled": true,
+                  "params": {},
+                  "count": 2,
+                  "next_trigger_delay": 21600
+                },
+                {
+                  "id": "wave_ride",
+                  "enabled": false,
+                  "params": {
+                    "dispatch_wait_hours": 0
+                  }
+                },
+                {
+                  "id": "gather_resource",
+                  "enabled": false,
+                  "params": {
+                    "team_group_name": "cj"
+                  },
+                  "next_trigger_delay": 29000
                 },
                 {
                   "id": "claim_stamina",
@@ -48,11 +146,11 @@
                   }
                 },
                 {
-                  "id": "gather_resource",
+                  "id": "hunt_scare_wolf",
                   "enabled": false,
-                  "params": {
-                    "team_group_name": "0"
-                  }
+                  "params": {},
+                  "count": 5,
+                  "max_active": 1
                 },
                 {
                   "id": "cesare_fight",
@@ -60,30 +158,6 @@
                   "params": {
                     "stamina_wait_seconds": 0
                   }
-                },
-                {
-                  "id": "hunt_beast",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hunt_scare_wolf",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hunt_beast",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hunt_monster",
-                  "enabled": false,
-                  "params": {
-                    "monster_level": "0"
-                  },
-                  "count": 8,
-                  "next_trigger_delay": 180
                 },
                 {
                   "id": "golden_tech_research",
@@ -95,107 +169,50 @@
                   }
                 },
                 {
-                  "id": "wave_ride",
-                  "enabled": false,
-                  "params": {
-                    "dispatch_wait_hours": 0
-                  }
-                },
-                {
                   "id": "hunt_elite_rebels",
                   "enabled": false,
                   "params": {},
                   "count": 5
                 },
                 {
-                  "id": "watch_tower_event",
+                  "id": "train_soldier",
+                  "enabled": false,
+                  "params": {}
+                },
+                {
+                  "id": "hunt_monster",
                   "enabled": false,
                   "params": {
-                    "beast_queue_limit": 0
-                  }
-                },
-                {
-                  "id": "league_reward_box",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "gather_island_water",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "claim_mail_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "punish_claim",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "bank_save",
-                  "enabled": false,
-                  "params": {
-                    "bankdays": "7"
-                  }
-                },
-                {
-                  "id": "golden_refine",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "claim_warehouse_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "league_tech_donate",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "pet_treasure_hunt",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "league_shop_buy",
-                  "enabled": false,
-                  "params": {
-                    "min_discount": [
-                      "3折"
-                    ]
-                  }
-                },
-                {
-                  "id": "arena_challenge",
-                  "enabled": false,
-                  "params": {
-                    "challenge_limit": 5
+                    "monster_level": "0"
                   },
-                  "one_shot": true
+                  "count": 2,
+                  "next_trigger_delay": 60,
+                  "max_active": 1
                 },
                 {
-                  "id": "leader_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "claim_buy_center_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hero_enlist",
+                  "id": "league_mobilization",
                   "enabled": false,
                   "params": {
-                    "enlist_mode": "0",
-                    "batch_normal_times": 0,
-                    "batch_legend_times": 0
-                  }
+                    "buy_times": 0,
+                    "public_scroll_step": 0,
+                    "exclusive_goals": [
+                      "训练12万"
+                    ],
+                    "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
+                    "public_refresh_goals": [],
+                    "public_goals": [
+                      "训练12万"
+                    ]
+                  },
+                  "count": 100
+                },
+                {
+                  "id": "hunt_beast",
+                  "enabled": false,
+                  "params": {},
+                  "count": 10,
+                  "max_active": 1,
+                  "next_trigger_delay": 10
                 }
               ]
             },
@@ -209,109 +226,138 @@
               },
               "tasks": [
                 {
-                  "id": "league_mobilization",
-                  "enabled": true,
-                  "params": {
-                    "buy_times": 0,
-                    "public_scroll_step": 0,
-                    "exclusive_goals": [
-                      "训练12万"
-                    ],
-                    "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
-                    "public_refresh_goals": [],
-                    "public_goals": []
-                  },
-                  "next_trigger_delay": 10,
-                  "count": 0
-                },
-                {
-                  "id": "bank_save",
-                  "enabled": false,
-                  "params": {
-                    "bankdays": "7"
-                  }
-                },
-                {
-                  "id": "claim_mail_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
                   "id": "league_tech_donate",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "league_reward_box",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "golden_refine",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "punish_claim",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "pet_treasure_hunt",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "claim_warehouse_reward",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "claim_buy_center_reward",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {}
                 },
                 {
                   "id": "leader_reward",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {}
                 },
                 {
+                  "id": "pet_treasure_hunt",
+                  "enabled": true,
+                  "params": {},
+                  "next_trigger_delay": 18000
+                },
+                {
+                  "id": "claim_mail_reward",
+                  "enabled": true,
+                  "params": {}
+                },
+                {
+                  "id": "bank_save",
+                  "enabled": true,
+                  "params": {
+                    "bankdays": "7"
+                  },
+                  "one_shot": true
+                },
+                {
+                  "id": "league_reward_box",
+                  "enabled": true,
+                  "params": {},
+                  "count": 0,
+                  "one_shot": true
+                },
+                {
+                  "id": "punish_claim",
+                  "enabled": true,
+                  "params": {},
+                  "next_trigger_delay": 7200
+                },
+                {
+                  "id": "claim_warehouse_reward",
+                  "enabled": true,
+                  "params": {},
+                  "next_trigger_delay": 600
+                },
+                {
+                  "id": "claim_buy_center_reward",
+                  "enabled": true,
+                  "params": {},
+                  "one_shot": true
+                },
+                {
                   "id": "watch_tower_event",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {
                     "beast_queue_limit": 0
-                  }
+                  },
+                  "next_trigger_delay": 43200
                 },
                 {
                   "id": "arena_challenge",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {
                     "challenge_limit": 5
-                  }
+                  },
+                  "one_shot": true
                 },
                 {
                   "id": "hero_enlist",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {
                     "enlist_mode": "0",
                     "batch_normal_times": 0,
                     "batch_legend_times": 0
-                  }
+                  },
+                  "count": 5
                 },
                 {
                   "id": "league_shop_buy",
-                  "enabled": false,
+                  "enabled": true,
                   "params": {
                     "min_discount": [
                       "3折"
                     ]
-                  }
+                  },
+                  "one_shot": true
                 },
                 {
                   "id": "gather_island_water",
+                  "enabled": true,
+                  "params": {},
+                  "count": 0,
+                  "next_trigger_delay": 30000
+                },
+                {
+                  "id": "golden_refine",
+                  "enabled": true,
+                  "params": {},
+                  "one_shot": true
+                },
+                {
+                  "id": "train_soldier",
                   "enabled": false,
-                  "params": {}
+                  "params": {},
+                  "next_trigger_delay": 43200
+                },
+                {
+                  "id": "wave_ride",
+                  "enabled": false,
+                  "params": {
+                    "dispatch_wait_hours": 0
+                  }
+                },
+                {
+                  "id": "gather_resource",
+                  "enabled": false,
+                  "params": {
+                    "team_group_name": "0"
+                  },
+                  "next_trigger_delay": 29000
+                },
+                {
+                  "id": "hunt_monster",
+                  "enabled": false,
+                  "params": {
+                    "monster_level": "0"
+                  },
+                  "count": 15,
+                  "max_active": 1,
+                  "next_trigger_delay": 60
                 },
                 {
                   "id": "golden_tech_research",
@@ -330,45 +376,7 @@
                   }
                 },
                 {
-                  "id": "cesare_fight",
-                  "enabled": false,
-                  "params": {
-                    "stamina_wait_seconds": 0
-                  }
-                },
-                {
-                  "id": "gather_resource",
-                  "enabled": false,
-                  "params": {
-                    "team_group_name": "0"
-                  }
-                },
-                {
                   "id": "hunt_beast",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hunt_scare_wolf",
-                  "enabled": false,
-                  "params": {}
-                },
-                {
-                  "id": "hunt_monster",
-                  "enabled": false,
-                  "params": {
-                    "monster_level": "0"
-                  }
-                },
-                {
-                  "id": "wave_ride",
-                  "enabled": false,
-                  "params": {
-                    "dispatch_wait_hours": 0
-                  }
-                },
-                {
-                  "id": "train_soldier",
                   "enabled": false,
                   "params": {}
                 },
@@ -376,6 +384,38 @@
                   "id": "hunt_elite_rebels",
                   "enabled": false,
                   "params": {}
+                },
+                {
+                  "id": "cesare_fight",
+                  "enabled": false,
+                  "params": {
+                    "stamina_wait_seconds": 0
+                  }
+                },
+                {
+                  "id": "hunt_scare_wolf",
+                  "enabled": false,
+                  "params": {},
+                  "count": 5,
+                  "max_active": 1
+                },
+                {
+                  "id": "league_mobilization",
+                  "enabled": false,
+                  "params": {
+                    "buy_times": 0,
+                    "public_scroll_step": 0,
+                    "exclusive_goals": [
+                      "训练12万"
+                    ],
+                    "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
+                    "public_refresh_goals": [],
+                    "public_goals": [
+                      "训练12万"
+                    ]
+                  },
+                  "next_trigger_delay": 10,
+                  "count": 100
                 }
               ]
             }

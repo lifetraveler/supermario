@@ -103,7 +103,7 @@ class LeagueTechDonateTask(SGBaseTask):
         self._sleep(0.5)
 
         # 联盟科技入口
-        if not self._wait_and_click(
+        if not self._wait_and_click_all_screen(
             LEAGUE_TECH_ENTRY, name="联盟科技入口", timeout=2.0
         ):
             return False

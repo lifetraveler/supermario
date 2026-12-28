@@ -111,15 +111,7 @@ class TrainSoldierTask(SGBaseTask):
     # 步骤 2：展开任务列表 → 滚动检索士兵训练图标
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表按钮")
-            return False
-        self._sleep(1.0)
-        return True
+
 
     def _search_box(self):
         """任务列表检索区域：global_task_list_search_area 的 bbox。"""
@@ -169,7 +161,7 @@ class TrainSoldierTask(SGBaseTask):
 
     def _enter_soldier_page(self) -> bool:
         """开列表 → 滚动检索 → 点入口。"""
-        if not self._open_task_list():
+        if not self._open_task_list(type="城镇"):
             return False
         if not self._scroll_find_soldier_icon():
             return False

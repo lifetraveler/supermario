@@ -109,7 +109,7 @@ class HuntEliteRebelsTask(SGBaseTask):
                     self.log_info(f"滑动 {attempt} 次后找到{item_name}")
                 return box
             self.log_info(f"未找到{item_name}，向上滑动 1/4 屏 ({attempt + 1})")
-            self.swipe_relative(0.3, 0.6, 0.3, 0.3, duration=0.3,
+            self.swipe_relative(0.3, 0.4, 0.3, 0.2, duration=0.2,
                                 settle_time=1.0)
             self._sleep(1.0)
         return None

@@ -174,15 +174,7 @@ class ArenaChallengeTask(SGBaseTask):
     # 步骤 1：展开任务列表 → 确认城市标签 → 滚动检索训练士兵-弓
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_BUTTON_TASKLIST，展开任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_BUTTON_TASKLIST, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表按钮")
-            return False
-        self._sleep(1.0)
-        return True
+
 
     def _confirm_city_tag(self) -> bool:
         """灰度匹配 global_task_list_city_tag，确认当前在城市分类页。"""
@@ -270,7 +262,7 @@ class ArenaChallengeTask(SGBaseTask):
 
     def _enter_arena(self) -> bool:
         """开列表 → 确认城市标签 → 滚动检索 → 点条目进弓兵营。"""
-        if not self._open_task_list():
+        if not self._open_task_list(type="城镇"):
             return False
 
         if not self._confirm_city_tag():

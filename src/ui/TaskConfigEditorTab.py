@@ -46,6 +46,7 @@ from src.sg.tasks.config_loader.task_config_loader import (
 DEFAULT_KEYS = (
     "count", "max_active", "requires_march_queue",
     "next_trigger_delay", "one_shot", "cron", "max_failures",
+    "history_check",
 )
 DKEY_HELP = {
     "count": "任务总执行次数，0 表示不限",
@@ -54,7 +55,8 @@ DKEY_HELP = {
     "next_trigger_delay": "执行完成后到下次触发的间隔秒数",
     "cron": "Cron 表达式定时触发，留空表示不使用",
     "max_failures": "最大失败次数：该类型失败达到此次数后不再补建（0 = 回退队列级）",
-    "one_shot": "只运行一次"
+    "one_shot": "只运行一次",
+    "history_check": "参与历史判断：结合上次执行状态决定本次是否还需执行（记录始终进行）"
 }
 
 def _fmt_val(v):
@@ -341,6 +343,12 @@ class TaskConfigEditorTab(CustomTab):
         self.caf_switch = SwitchButton("失败后继续")
         self.caf_switch.checkedChanged.connect(self._queue_changed)
         ql.addWidget(self._field_row("失败后继续", "任务失败后是否继续调度后续任务", self.caf_switch))
+        # 5.8 历史判断总开关（user 级 queue.history_check，默认开启）
+        self.history_check_switch = SwitchButton("判断历史")
+        self.history_check_switch.checkedChanged.connect(self._queue_changed)
+        ql.addWidget(self._field_row(
+            "判断历史", "结合上次执行状态决定任务是否还需执行（关闭后全部任务不做历史判断，记录仍始终进行）",
+            self.history_check_switch))
         self.mf_edit = LineEdit()
         self.mf_edit.setFixedWidth(120)
         self.mf_edit.textChanged.connect(self._queue_changed)
@@ -851,6 +859,7 @@ class TaskConfigEditorTab(CustomTab):
             self.tick_edit.setText(str(q.get("tick_interval", 1)))
             self.mf_edit.setText(str(q.get("max_failures", 0)))
             self.caf_switch.setChecked(q.get("continue_after_failure") is not False)
+            self.history_check_switch.setChecked(q.get("history_check") is not False)
 
             tasks = u.get("tasks") or []
             n_en = sum(1 for t in tasks if t.get("enabled"))
@@ -985,11 +994,20 @@ class TaskConfigEditorTab(CustomTab):
         card._sw.setChecked(bool(task.get("enabled")))
         card._sw.blockSignals(False)
         params = task.get("params") or {}
+        # bool 调度键的缺省显示回退定义段默认值（瘦身条目不写键，
+        # history_check 定义段默认 True 应显示开；num 键缺省 0 不受影响）
+        bool_keys = {
+            k: bool((tt.get("defaults") or {}).get(k, False))
+            for k in ("requires_march_queue", "one_shot", "history_check")
+        }
         for dkey, fn in card._setters:
             if dkey == "cron":
                 fn(task.get("cron") or "")
             elif dkey is not None:
-                fn(params.get(dkey, task.get(dkey, 0)))
+                if dkey in bool_keys:
+                    fn(params.get(dkey, task.get(dkey, bool_keys[dkey])))
+                else:
+                    fn(params.get(dkey, task.get(dkey, 0)))
         for fn in card._dots:
             fn()
         for gb in getattr(card._body, "_goal_boxes", []):
@@ -1194,6 +1212,8 @@ class TaskConfigEditorTab(CustomTab):
             bits.append("cron")
         if eff("requires_march_queue", False):
             bits.append("占队列")
+        if not eff("history_check", True):
+            bits.append("不判断历史")
         ps = []
         tparams = task.get("params") or {}
         for pd in tt.get("params") or []:
@@ -1475,13 +1495,19 @@ class TaskConfigEditorTab(CustomTab):
             return host
 
         def bool_row(key, label):
-            sw = SwitchButton(label)
+            sw = SwitchButton("")
+            sw.setOnText("")
+            sw.setOffText("")
             if obj is not None:
-                sw.setChecked(bool(obj.get(key)))
+                # 瘦身实例条目缺省键 → 回退定义段默认值显示
+                #（如 history_check 定义段默认 True，实例不写也显示开）
+                fallback = default_obj.get(key, False)
+                sw.setChecked(bool(obj.get(key, fallback)))
             sw.checkedChanged.connect(lambda on, c=card, k=key: self._set_card_bool(c, k, on))
             host = self._field_row(
                 label, DKEY_HELP[key], sw,
-                (lambda o=obj, k=key: o.get(k, False), default_obj.get(key, False)))
+                (lambda o=obj, k=key: o.get(k, default_obj.get(key, False)),
+                 default_obj.get(key, False)))
             host._ctl_set = lambda v, s=sw: (s.blockSignals(True),
                                              s.setChecked(bool(v)), s.blockSignals(False))
             host._dkey = key
@@ -1492,6 +1518,7 @@ class TaskConfigEditorTab(CustomTab):
         rows.append(num_row("next_trigger_delay"))
         rows.append(num_row("max_failures"))
         rows.append(bool_row("one_shot", "单次执行"))
+        rows.append(bool_row("history_check", "判断历史"))
 
         e = LineEdit()
         if obj is not None:
@@ -1576,6 +1603,7 @@ class TaskConfigEditorTab(CustomTab):
         except ValueError:
             pass
         q["continue_after_failure"] = bool(self.caf_switch.isChecked())
+        q["history_check"] = bool(self.history_check_switch.isChecked())
         self._mark_dirty()
 
     def _reset_task(self, task, tt):

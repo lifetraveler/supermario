@@ -3,7 +3,7 @@
 
 流程（按用户需求原文）：
   1. 确保前台，清理弹窗
-  2. city 主界面根据 GLOBAL_EVENT_TASK_NEED_HANDLE 区域点击，
+  2. city 主界面根据  区域点击，
      弹出城市的 tasklist
   3. 参考 海岛采水 GatherIslandWaterTask：向上滑动，
      直到找到 GLOBAL_TASK_LIST_PET_SEARCH_TREASURE_ENTRY 入口，点击后
@@ -32,7 +32,6 @@ from src.sg.helper.recovery import RecoveryHelper
 from src.sg.element.overall.activity.popup import ActivityPopup
 
 from src.sg.scene.elements import (
-    GLOBAL_EVENT_TASK_NEED_HANDLE,
     GLOBAL_TASK_LIST_PET_SEARCH_TREASURE_ENTRY,
     PET_SYMBOL_TREASURE_HUNT_1,
     PET_SYMBOL_TREASURE_HUNT_2,
@@ -50,6 +49,8 @@ from src.sg.scene.elements import (
     PET_CLAIM_DONE_TREASURE_REWARD_OVER_TIPS,
     PET_CLAIM_TREASURE_REMAIN_TIMES,
     GLOBAL_TASK_LIST_DOWN_EDGE,
+    PET_DO_START,
+    PET_TAKE_ALL
 )
 from src.sg.scene.scene_type import SceneType
 
@@ -107,15 +108,6 @@ class PetTreasureHuntTask(SGBaseTask):
     # 步骤 2：展开任务列表 → 滚动查找宠物寻宝入口
     # ========================================================
 
-    def _open_task_list(self) -> bool:
-        """点击 GLOBAL_EVENT_TASK_NEED_HANDLE，展开 city 任务列表。"""
-        if not self._wait_and_click_all_screen(
-            GLOBAL_EVENT_TASK_NEED_HANDLE, timeout=2.0,
-        ):
-            self.log_info("未找到任务列表入口")
-            return False
-        self._sleep(1.0)
-        return True
 
     def _scroll_find_pet_entry(self) -> bool:
         """
@@ -161,7 +153,7 @@ class PetTreasureHuntTask(SGBaseTask):
         return False
 
     def _enter_treasure_page(self) -> bool:
-        return self._open_task_list() and self._scroll_find_pet_entry()
+        return self._open_task_list(type="日常") and self._scroll_find_pet_entry()
     
     def _claim_done_treasure_reward(self) -> bool:
         result=True
@@ -314,6 +306,21 @@ class PetTreasureHuntTask(SGBaseTask):
             self.log_error(self.last_error)
             return (InteractionResult.FAILED, 0)
 
+        # 新流程，一键寻宝 ，一键领取
+        
+        if self._wait_and_click_all_screen(PET_TAKE_ALL,with_recovery=False,timeout=2):
+            self.sleep(1.5)
+            if not self._wait_and_click(PET_CLAIM_DONE_TREASURE_REWARD_OVER_TIPS,with_recovery=False,timeout=2):
+                self.recovery._try_press_esc()
+            else:    
+                self.recovery._try_press_esc()
+                self.sleep(1.5)
+            info = "一键领取奖励成功"
+            self.log_info(info)
+        if self._wait_and_click_all_screen(PET_DO_START,with_recovery=False,timeout=2):
+            info = "一键开始成功"
+            self.log_error(self.last_error)
+            return (InteractionResult.SUCCESS, 0)
 
         # ocr剩余领取次数
         box=self._safe_box(PET_CLAIM_TREASURE_REMAIN_TIMES)
@@ -327,17 +334,17 @@ class PetTreasureHuntTask(SGBaseTask):
             current, maximum = self._parse_stamina_text(text)
         self.ramaintime=current    
 
-        # ---- 进入宝藏界面 ----
-        if not self._step(self._claim_done_treasure_reward, "领取已经完成的宝藏",with_recovery=False):
-            self.last_error = "领取已经完成的宝藏没有找到"
-            self.log_error(self.last_error)
+        # # ---- 进入宝藏界面 ----
+        # if not self._step(self._claim_done_treasure_reward, "领取已经完成的宝藏",with_recovery=False):
+        #     self.last_error = "领取已经完成的宝藏没有找到"
+        #     self.log_error(self.last_error)
 
 
-        # ---- 循环派遣 ----
-        if not self._step(self._dispatch_all, "循环派遣宝藏"):
-            self.last_error = "派遣宝藏失败"
-            self.log_error(self.last_error)
-            # return (InteractionResult.FAILED, 0)
+        # # ---- 循环派遣 ----
+        # if not self._step(self._dispatch_all, "循环派遣宝藏"):
+        #     self.last_error = "派遣宝藏失败"
+        #     self.log_error(self.last_error)
+        #     # return (InteractionResult.FAILED, 0)
         
         # ---- 领取联盟宝藏 ----
         if not self._step(self._get_mates_reward, "领取联盟宝藏",with_recovery=False):

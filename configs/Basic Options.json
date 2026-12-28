@@ -1,12 +1,15 @@
 {
     "Auto Start Game When App Starts": false,
-    "Minimize Window to System Tray when Closing": false,
-    "Mute Game while in Background": false,
-    "Auto Resize Game Window": false,
     "Exit App when Game Exits": false,
-    "Use DirectML": "Yes",
-    "Trigger Interval": 1,
+    "Auto Resize Game Window": false,
+    "Mute Game while in Background": false,
+    "Launch with DX11": false,
     "Start/Stop": "F9",
+    "Trigger Interval": 1,
+    "Minimize Window to System Tray when Closing": false,
     "Kill Launcher After Start": true,
-    "Launch with DX11": false
+    "Create Start Menu Shortcut": true,
+    "Create Desktop Shortcut": true,
+    "Enable MCP Server": false,
+    "Resize Game Window To": "Only When Unsupported"
 }

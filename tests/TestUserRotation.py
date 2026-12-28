@@ -62,7 +62,7 @@ def make_type_groups():
         "defaults": {
             "count": 1, "max_active": 1, "requires_march_queue": False,
             "next_trigger_delay": 0, "one_shot": False, "cron": "",
-            "max_failures": 0,
+            "max_failures": 0, "history_check": True,
         },
         "params": [],
     }]}

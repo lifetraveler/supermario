@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "tasks": {
+    "machine1/com.got.china/user0/watch_tower_event": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {
+        "beast_queue_limit": 0
+      },
+      "last_success_time": "2026-12-28 22:07:52",
+      "last_failure_time": "2026-11-30 20:02:32",
+      "failure_count": 19,
+      "last_failure_reason": "device '127.0.0.1:16416' not found"
+    },
+    "machine1/com.got.china/user0/league_reward_box": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:03:39",
+      "last_failure_time": 1795019289.1097705,
+      "failure_count": 2,
+      "last_failure_reason": "device '127.0.0.1:16416' not found"
+    },
+    "machine1/com.got.china/user0/gather_island_water": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:08:49",
+      "last_failure_time": "2026-11-25 01:54:54",
+      "failure_count": 9,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user0/claim_mail_reward": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:06:58",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user0/punish_claim": {
+      "date": "2026-12-28",
+      "executed_today": 2,
+      "succeeded_today": 1,
+      "failed_today": 1,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:04:24",
+      "last_failure_time": "2026-12-28 23:06:15",
+      "failure_count": 17,
+      "last_failure_reason": "讨伐领取失败"
+    },
+    "machine1/com.got.china/user0/bank_save": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 0,
+      "failed_today": 1,
+      "last_params": {
+        "bankdays": "7"
+      },
+      "last_success_time": "2026-11-25 01:55:26",
+      "last_failure_time": "2026-12-28 22:09:19",
+      "failure_count": 21,
+      "last_failure_reason": "选择存期失败"
+    },
+    "machine1/com.got.china/user0/golden_refine": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:09:39",
+      "last_failure_time": "2026-11-25 01:53:32",
+      "failure_count": 17,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user0/claim_warehouse_reward": {
+      "date": "2026-12-28",
+      "executed_today": 3,
+      "succeeded_today": 0,
+      "failed_today": 3,
+      "last_params": {},
+      "last_success_time": null,
+      "last_failure_time": "2026-12-28 22:25:27",
+      "failure_count": 64,
+      "last_failure_reason": "任务列表未检索到仓库奖励入口或领取失败"
+    },
+    "machine1/com.got.china/user0/league_tech_donate": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:07:29",
+      "last_failure_time": "2026-11-30 16:27:12",
+      "failure_count": 20,
+      "last_failure_reason": "回到主界面失败"
+    },
+    "machine1/com.got.china/user0/pet_treasure_hunt": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 0,
+      "failed_today": 1,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:47:24",
+      "last_failure_time": "2026-12-28 22:09:58",
+      "failure_count": 10,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user0/league_shop_buy": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 0,
+      "failed_today": 1,
+      "last_params": {
+        "min_discount": [
+          "3折"
+        ]
+      },
+      "last_success_time": "2026-12-01 23:50:45",
+      "last_failure_time": "2026-12-28 22:06:05",
+      "failure_count": 4,
+      "last_failure_reason": "两个页签均未匹配到所选折扣角标，无可购商品"
+    },
+    "machine1/com.got.china/user0/arena_challenge": {
+      "date": "2026-12-28",
+      "executed_today": 2,
+      "succeeded_today": 0,
+      "failed_today": 2,
+      "last_params": {
+        "challenge_limit": 5,
+        "buy_times": 0
+      },
+      "last_success_time": "2026-11-30 00:02:43",
+      "last_failure_time": "2026-12-28 23:07:04",
+      "failure_count": 8,
+      "last_failure_reason": "读取剩余挑战次数失败"
+    },
+    "machine1/com.got.china/user0/leader_reward": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:04:01",
+      "last_failure_time": 1795019285.472561,
+      "failure_count": 1,
+      "last_failure_reason": "device '127.0.0.1:16416' not found"
+    },
+    "machine1/com.got.china/user0/claim_buy_center_reward": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-28 22:05:25",
+      "last_failure_time": 1795019298.5160635,
+      "failure_count": 1,
+      "last_failure_reason": "device '127.0.0.1:16416' not found"
+    },
+    "machine1/com.got.china/user0/hero_enlist": {
+      "date": "2026-12-28",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {
+        "enlist_mode": "0",
+        "batch_normal_times": 0,
+        "batch_legend_times": 0
+      },
+      "last_success_time": "2026-12-28 22:05:43",
+      "last_failure_time": "2026-12-02 00:54:58",
+      "failure_count": 20,
+      "last_failure_reason": "进入英雄列表失败"
+    },
+    "machine1/com.got.china/user10/bank_save": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {
+        "bankdays": "7"
+      },
+      "last_success_time": null,
+      "last_failure_time": "2026-12-01 23:55:34",
+      "failure_count": 18,
+      "last_failure_reason": "选择存期失败"
+    },
+    "machine1/com.got.china/user10/claim_mail_reward": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:55:08",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/league_tech_donate": {
+      "date": "2026-12-02",
+      "executed_today": 2,
+      "succeeded_today": 0,
+      "failed_today": 2,
+      "last_params": {},
+      "last_success_time": "2026-11-29 11:58:06",
+      "last_failure_time": "2026-12-02 04:53:43",
+      "failure_count": 22,
+      "last_failure_reason": "ExecutorOperation.click() got an unexpected keyword argument 'timeout'"
+    },
+    "machine1/com.got.china/user10/league_reward_box": {
+      "date": "2026-12-01",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:55:59",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/golden_refine": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-02 00:00:15",
+      "last_failure_time": 1795252799.201831,
+      "failure_count": 10,
+      "last_failure_reason": "进入炼制界面失败"
+    },
+    "machine1/com.got.china/user10/punish_claim": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:56:19",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/pet_treasure_hunt": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:54:30",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/claim_buy_center_reward": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:57:04",
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/leader_reward": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-01 23:54:02",
+      "last_failure_time": "2026-11-30 00:05:17",
+      "failure_count": 1,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user10/claim_warehouse_reward": {
+      "date": "2026-12-02",
+      "executed_today": 2,
+      "succeeded_today": 0,
+      "failed_today": 2,
+      "last_params": {},
+      "last_success_time": null,
+      "last_failure_time": "2026-12-02 01:05:34",
+      "failure_count": 67,
+      "last_failure_reason": "任务列表未检索到仓库奖励入口或领取失败"
+    },
+    "machine1/com.got.china/user10/watch_tower_event": {
+      "date": "2026-12-01",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {
+        "beast_queue_limit": 0
+      },
+      "last_success_time": "2026-12-01 23:57:40",
+      "last_failure_time": "2026-11-29 23:59:42",
+      "failure_count": 16,
+      "last_failure_reason": "ExecutorOperation.click() got an unexpected keyword argument 'timeout'"
+    },
+    "machine1/com.got.china/user10/arena_challenge": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {
+        "challenge_limit": 5,
+        "buy_times": 0
+      },
+      "last_success_time": "2026-11-29 12:00:32",
+      "last_failure_time": "2026-12-01 23:58:16",
+      "failure_count": 5,
+      "last_failure_reason": "打开挑战列表失败"
+    },
+    "machine1/com.got.china/user10/hero_enlist": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {
+        "enlist_mode": "0",
+        "batch_normal_times": 0,
+        "batch_legend_times": 0
+      },
+      "last_success_time": "2026-12-02 01:01:31",
+      "last_failure_time": "2026-11-29 11:26:10",
+      "failure_count": 7,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user10/league_shop_buy": {
+      "date": "2026-12-23",
+      "executed_today": 0,
+      "succeeded_today": 0,
+      "failed_today": 0,
+      "last_params": {
+        "min_discount": [
+          "3折"
+        ]
+      },
+      "last_success_time": "2026-12-01 23:59:06",
+      "last_failure_time": 1795014618.0834293,
+      "failure_count": 1,
+      "last_failure_reason": "两个页签均未匹配到所选折扣角标，无可购商品"
+    },
+    "machine1/com.got.china/user10/gather_island_water": {
+      "date": "2026-12-02",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": "2026-12-02 00:00:00",
+      "last_failure_time": "2026-11-30 04:41:37",
+      "failure_count": 8,
+      "last_failure_reason": "ExecutorOperation.click() got an unexpected keyword argument 'timeout'"
+    },
+    "machine1/com.got.china/user10/train_soldier": {
+      "date": "2026-11-23",
+      "executed_today": 1,
+      "succeeded_today": 1,
+      "failed_today": 0,
+      "last_params": {},
+      "last_success_time": 1795370652.2058432,
+      "last_failure_time": 1794686475.1446438,
+      "failure_count": 1,
+      "last_failure_reason": "进入训练界面失败"
+    },
+    "machine1/com.got.china/user10/gather_resource": {
+      "date": "2026-11-21",
+      "executed_today": 2,
+      "succeeded_today": 0,
+      "failed_today": 2,
+      "last_params": {
+        "team_group_name": "0"
+      },
+      "last_success_time": 1795065238.8094301,
+      "last_failure_time": 1795253176.3118536,
+      "failure_count": 5,
+      "last_failure_reason": "点击开始采集失败"
+    },
+    "machine1/com.got.china/user0/wave_ride": {
+      "date": "2026-11-21",
+      "executed_today": 8,
+      "succeeded_today": 5,
+      "failed_today": 3,
+      "last_params": {
+        "dispatch_wait_hours": 0
+      },
+      "last_success_time": 1795252295.2135477,
+      "last_failure_time": 1795252011.119866,
+      "failure_count": 16,
+      "last_failure_reason": "device '127.0.0.1:16416' not found"
+    },
+    "machine1/com.got.china/user0/train_soldier": {
+      "date": "2026-11-25",
+      "executed_today": 1,
+      "succeeded_today": 0,
+      "failed_today": 1,
+      "last_params": {},
+      "last_success_time": 1795369852.1486912,
+      "last_failure_time": "2026-11-25 00:09:25",
+      "failure_count": 2,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user10/wave_ride": {
+      "date": "2026-11-21",
+      "executed_today": 8,
+      "succeeded_today": 3,
+      "failed_today": 5,
+      "last_params": {
+        "dispatch_wait_hours": 0
+      },
+      "last_success_time": 1795213108.8152962,
+      "last_failure_time": 1795253329.150756,
+      "failure_count": 16,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user0/hunt_monster": {
+      "date": "2026-12-24",
+      "executed_today": 2,
+      "succeeded_today": 1,
+      "failed_today": 1,
+      "last_params": {
+        "monster_level": "0",
+        "auto_recall": false,
+        "min_stamina": 0
+      },
+      "last_success_time": "2026-12-24 00:26:49",
+      "last_failure_time": "2026-12-24 00:25:12",
+      "failure_count": 3,
+      "last_failure_reason": "进入荒野失败"
+    },
+    "machine1/com.got.china/user10/hunt_monster": {
+      "date": "2026-11-18",
+      "executed_today": 19,
+      "succeeded_today": 10,
+      "failed_today": 9,
+      "last_params": {
+        "monster_level": "0",
+        "auto_recall": false,
+        "min_stamina": 0
+      },
+      "last_success_time": 1795017428.6653495,
+      "last_failure_time": 1795017387.3293157,
+      "failure_count": 9,
+      "last_failure_reason": "恢复过程中误触发退出游戏弹窗，需要重新执行本任务"
+    },
+    "machine1/com.got.china/user0/gather_resource": {
+      "date": "2026-11-21",
+      "executed_today": 3,
+      "succeeded_today": 0,
+      "failed_today": 3,
+      "last_params": {
+        "team_group_name": "cj"
+      },
+      "last_success_time": null,
+      "last_failure_time": 1795252666.391991,
+      "failure_count": 6,
+      "last_failure_reason": "点击开始采集失败"
+    },
+    "machine1/com.got.china/user0/claim_stamina": {
+      "date": "2026-11-20",
+      "executed_today": 3,
+      "succeeded_today": 0,
+      "failed_today": 3,
+      "last_params": {
+        "claim_cooldown": 0
+      },
+      "last_success_time": null,
+      "last_failure_time": 1795106823.9936373,
+      "failure_count": 3,
+      "last_failure_reason": "FeatureSet: global_page_player_stamina_button_add_next not found in featureDict"
+    },
+    "machine1/com.got.china/user0/hunt_scare_wolf": {
+      "date": "2026-11-20",
+      "executed_today": 5,
+      "succeeded_today": 5,
+      "failed_today": 0,
+      "last_params": {
+        "auto_recall": false,
+        "min_stamina": 0,
+        "rally_config_wait": 0
+      },
+      "last_success_time": 1795107264.0676098,
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user10/hunt_scare_wolf": {
+      "date": "2026-11-20",
+      "executed_today": 5,
+      "succeeded_today": 5,
+      "failed_today": 0,
+      "last_params": {
+        "auto_recall": false,
+        "min_stamina": 0,
+        "rally_config_wait": 0
+      },
+      "last_success_time": 1795107344.0302074,
+      "last_failure_time": null,
+      "failure_count": 0,
+      "last_failure_reason": ""
+    },
+    "machine1/com.got.china/user0/league_mobilization": {
+      "date": "2026-12-28",
+      "executed_today": 3,
+      "succeeded_today": 0,
+      "failed_today": 3,
+      "last_params": {
+        "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
+        "exclusive_goals": [
+          "训练12万"
+        ],
+        "buy_times": 0,
+        "public_refresh": false,
+        "public_scroll_step": 0,
+        "public_refresh_goals": [],
+        "public_goals": [
+          "训练12万"
+        ]
+      },
+      "last_success_time": "2026-12-26 02:09:26",
+      "last_failure_time": "2026-12-28 22:18:01",
+      "failure_count": 11,
+      "last_failure_reason": "进入联盟总动员界面失败"
+    },
+    "machine1/com.got.china/user10/league_mobilization": {
+      "date": "2026-12-26",
+      "executed_today": 100,
+      "succeeded_today": 98,
+      "failed_today": 2,
+      "last_params": {
+        "goal_registry": "训练12万: 通过训练/晋升士兵提升120000点实力\n黄金150: 消耗150块黄金进行建筑升级\n巨兽5: 击败巨兽5次\n巨兽10: 击败巨兽10次\n巨兽15: 击败巨兽15次",
+        "exclusive_goals": [
+          "训练12万"
+        ],
+        "buy_times": 0,
+        "public_refresh": false,
+        "public_scroll_step": 0,
+        "public_refresh_goals": [],
+        "public_goals": [
+          "训练12万"
+        ]
+      },
+      "last_success_time": "2026-12-26 10:05:31",
+      "last_failure_time": "2026-12-26 01:46:36",
+      "failure_count": 17,
+      "last_failure_reason": "ExecutorOperation.click() got an unexpected keyword argument 'timeout'"
+    },
+    "machine1/com.got.china/user0/hunt_beast": {
+      "date": "2026-12-24",
+      "executed_today": 4,
+      "succeeded_today": 4,
+      "failed_today": 0,
+      "last_params": {
+        "min_stamina": 0
+      },
+      "last_success_time": "2026-12-24 01:02:15",
+      "last_failure_time": "2026-12-23 23:53:52",
+      "failure_count": 2,
+      "last_failure_reason": "进入荒野失败"
+    }
+  }
+}

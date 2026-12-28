@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "package": "com.got.china",
+  "tasks": [
+    {
+      "id": "wave_ride",
+      "params": {
+        "dispatch_wait_hours": 0
+      }
+    },
+    {
+      "id": "league_tech_donate",
+      "params": {}
+    },
+    {
+      "id": "train_soldier",
+      "params": {}
+    },
+    {
+      "id": "leader_reward",
+      "params": {}
+    },
+    {
+      "id": "pet_treasure_hunt",
+      "params": {}
+    },
+    {
+      "id": "golden_refine",
+      "params": {}
+    },
+    {
+      "id": "claim_mail_reward",
+      "params": {}
+    },
+    {
+      "id": "bank_save",
+      "params": {
+        "bankdays": "7"
+      }
+    },
+    {
+      "id": "league_reward_box",
+      "params": {}
+    },
+    {
+      "id": "punish_claim",
+      "params": {}
+    },
+    {
+      "id": "claim_warehouse_reward",
+      "params": {}
+    },
+    {
+      "id": "claim_buy_center_reward",
+      "params": {}
+    },
+    {
+      "id": "watch_tower_event",
+      "params": {
+        "beast_queue_limit": 0
+      }
+    },
+    {
+      "id": "arena_challenge",
+      "params": {
+        "challenge_limit": 5
+      }
+    },
+    {
+      "id": "hero_enlist",
+      "params": {
+        "enlist_mode": "0",
+        "batch_normal_times": 0,
+        "batch_legend_times": 0
+      }
+    },
+    {
+      "id": "league_shop_buy",
+      "params": {
+        "min_discount": [
+          "3折"
+        ]
+      }
+    },
+    {
+      "id": "gather_island_water",
+      "params": {}
+    },
+    {
+      "id": "gather_resource",
+      "params": {
+        "team_group_name": "0"
+      }
+    }
+  ]
+}

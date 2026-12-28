@@ -113,7 +113,7 @@ class LeagueRewardBoxTask(SGBaseTask):
         self._sleep(0.5)
 
         # 宝箱入口横幅
-        if not self._wait_and_click(
+        if not self._wait_and_click_all_screen(
             LEAGUE_REWARD_BOX_ENTRY,
             timeout=2.0,
             box=self.box_of_screen(0, 0, 1, 1),
